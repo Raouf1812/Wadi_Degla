@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>نادي وادي دجلة · توزيع الموظفين</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -185,13 +187,19 @@ html{color-scheme:light}
   <!-- الموظفين -->
   <section id="t-emp" class="hide">
     <div class="card">
+      <input id="empName" placeholder="اسم الموظف">
+      <p class="muted" style="margin:10px 4px 10px">اكتب الاسم واختار: هو معاك في الشيفت ولا لا؟</p>
       <div class="addrow">
-        <input id="empName" placeholder="اسم الموظف">
-        <button class="btn" onclick="addEmp()">إضافة</button>
+        <button class="btn" style="flex:1" onclick="addEmp(true)">معايا في الشيفت</button>
+        <button class="btn ghost" style="flex:1" onclick="addEmp(false)">مش معايا</button>
       </div>
     </div>
-    <div class="sec">الموظفين (<span id="empCount">0</span>)</div>
+    <div class="sec">معايا في الشيفت (<span id="empCount">0</span>)</div>
     <div id="empList"></div>
+    <div class="sec">مش معايا (<span id="empOffCount">0</span>)</div>
+    <div id="empOffList"></div>
+    <div class="sec">سجل النقل والتبديل</div>
+    <div id="empLog"></div>
   </section>
 
   <!-- المناطق -->
@@ -220,8 +228,7 @@ html{color-scheme:light}
       </div>
     </div>
     <div class="card">
-      <h3>تحميل فترة PDF</h3>
-      <p class="muted" style="margin:6px 0 14px">اكتب رقم الفترة واضغط الزرار عشان تحمّلها.</p>
+      <h3>PDF</h3>
       <div class="quickRow">
         <input type="number" id="qPeriod" min="1" value="1" oninput="updateQuick()">
         <button class="btn" id="qBtn" onclick="quickExport()">تحميل الفترة 1</button>
@@ -307,7 +314,7 @@ const avatar = n => `<span class="pname">${esc(n)}</span>`;
 
 const uid = () => 'e' + Math.random().toString(36).slice(2, 9);
 // manual: { "رقم الفترة": { "id الموظف": "اسم المنطقة" أو "" لمش متوزع } }
-let S = { start: todayStr(), employees: [], zones: [], manual: {} };
+let S = { start: todayStr(), employees: [], zones: [], manual: {}, log: [] };
 const openEdit = new Set();
 let mapEmp = null;
 let editKey = null; // الاسم اللي بيتعدل دلوقتي // الموظف اللي معروض مساره في الخريطة
@@ -322,8 +329,9 @@ function load() {
         start: d.start,
         zones,
         manual: d.manual || {},
+        log: Array.isArray(d.log) ? d.log : [],
         employees: (d.employees || []).map(e =>
-          typeof e === 'string' ? { id: uid(), name: e, zones: [...zones] } : { id: e.id || uid(), name: e.name, zones: e.zones || [] })
+          typeof e === 'string' ? { id: uid(), name: e, zones: [...zones], on: true } : { id: e.id || uid(), name: e.name, zones: e.zones || [], on: e.on !== false })
       };
       if ((d.employees || []).some(e => typeof e === 'string' || !e.id)) save();
     }
@@ -336,7 +344,8 @@ function save() {
 
 function curPeriod() { return Math.floor(diff(S.start, todayStr()) / PERIOD); }
 function periodRange(p) { const a = addDays(S.start, p * PERIOD); return [a, addDays(a, PERIOD - 1)]; }
-const ready = () => S.zones.length > 0 && S.employees.length > 0;
+const isOn = e => e.on !== false; // معايا في الشيفت
+const ready = () => S.zones.length > 0 && S.employees.some(isOn);
 
 // توزيع فترة واحدة: الثابت يدوياً الأول، والباقي تلقائي من المسموح ليهم
 function computeOne(q, prev) {
@@ -376,7 +385,7 @@ function getAssign(p) {
   p = Math.max(p, 0);
   const fixed = (S.manual || {})[p] || {};
   return S.employees.map(e => {
-    if (!(e.id in fixed)) return -1;
+    if (!isOn(e) || !(e.id in fixed)) return -1;
     return fixed[e.id] === '' ? -1 : S.zones.indexOf(fixed[e.id]);
   });
 }
@@ -384,7 +393,7 @@ function assignments(p) {
   const r = getAssign(p);
   const out = S.zones.map(() => []);
   const un = [];
-  S.employees.forEach((e, i) => { if (r[i] >= 0) out[r[i]].push(e.name); else un.push(e.name); });
+  S.employees.forEach((e, i) => { if (!isOn(e)) return; if (r[i] >= 0) out[r[i]].push(e.name); else un.push(e.name); });
   return { out, un };
 }
 
@@ -402,11 +411,11 @@ function renderHeader() {
 }
 
 function renderHome() {
-  $('stEmp').textContent = S.employees.length;
+  $('stEmp').textContent = S.employees.filter(isOn).length;
   $('stZone').textContent = S.zones.length;
   if (!ready()) {
     $('pNum').textContent = '';
-    $('pDates').textContent = 'ضيف مناطق وموظفين عشان يتوزعوا';
+    $('pDates').textContent = 'البرنامج فاضي حاليا';
     $('pBar').style.width = '0%';
     $('pLeft').textContent = '';
     $('homeZones').innerHTML = '';
@@ -434,26 +443,51 @@ function renderHome() {
     </div>` : '';
 }
 
-function renderEmp() {
-  $('empCount').textContent = S.employees.length;
-  const pp = Math.max(curPeriod(), 0);
-  const cur = ready() ? getAssign(pp) : [];
-  $('empList').innerHTML = S.employees.length ? S.employees.map((e, i) => {
-    const zoneTxt = !ready() ? '—' : cur[i] >= 0 ? S.zones[cur[i]] : 'مش متوزع';
-    const editing = editKey === 'e:' + e.id;
-    const info = editing
-      ? `<div class="addrow"><input id="rn" value="${esc(e.name)}" style="padding:10px 12px"><button class="btn" onclick="saveName('e',${i})">حفظ</button></div>`
-      : `<div class="ename">${esc(e.name)}</div><div class="muted">المنطقة الحالية: <span class="gt">${esc(zoneTxt)}</span></div>`;
-    const btns = editing
-      ? `<button class="btn ghost" onclick="cancelEdit()">إلغاء</button>`
-      : `<button class="btn ghost" onclick="startEdit('e',${i})">تعديل</button>`;
-    return `<div class="card ecard">
+function empCard(e, i, cur) {
+  const on = isOn(e);
+  const zoneTxt = !on ? '' : !ready() ? '—' : cur[i] >= 0 ? S.zones[cur[i]] : 'مش متوزع';
+  const editing = editKey === 'e:' + e.id;
+  const info = editing
+    ? `<div class="addrow"><input id="rn" value="${esc(e.name)}" style="padding:10px 12px"><button class="btn" onclick="saveName('e',${i})">حفظ</button></div>`
+    : `<div class="ename">${esc(e.name)}</div>` + (on
+        ? `<div class="muted">المنطقة الحالية: <span class="gt">${esc(zoneTxt)}</span></div>`
+        : `<div class="muted">مش معاك في الشيفت</div>`);
+  const btns = editing
+    ? `<button class="btn ghost" onclick="cancelEdit()">إلغاء</button>`
+    : `<button class="btn ghost" onclick="startEdit('e',${i})">تعديل</button>`;
+  const hasOff = S.employees.some(x => !isOn(x));
+  const acts = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">` + (on
+    ? `<button class="btn ghost" onclick="setOnShift(${i},false)">نقله برا الشيفت</button>` + (hasOff ? `<button class="btn ghost" onclick="startSwap(${i})">⇄ تبديل بموظف تاني</button>` : '')
+    : `<button class="btn ghost" onclick="setOnShift(${i},true)">رجّعه للشيفت</button>`) + `</div>`;
+  let swap = '';
+  if (swapKey === e.id && on) {
+    swap = `<div class="edit" style="margin-top:12px"><p class="muted" style="margin:0 0 8px">مين هياخد مكانه؟ (هياخد توزيعه من الفترة الحالية وللقدام)</p>
+      <div class="addrow"><select id="swapSel" style="max-width:none;flex:1;padding:12px">${S.employees.filter(x => !isOn(x)).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
+      <button class="btn" onclick="doSwap(${i})">تبديل</button><button class="btn ghost" onclick="cancelSwap()">إلغاء</button></div></div>`;
+  }
+  return `<div class="card ecard"${on ? '' : ' style="opacity:.8"'}>
       <div class="row">
         <div style="flex:1;min-width:0">${info}</div>
         <div style="display:flex;gap:6px;flex:none">${btns}<button class="btn danger" onclick="askTwice(this,()=>delEmp(${i}))">حذف</button></div>
       </div>
+      ${acts}${swap}
     </div>`;
-  }).join('') : '<div class="card empty">مفيش موظفين لسه</div>';
+}
+function renderEmp() {
+  const pp = Math.max(curPeriod(), 0);
+  const cur = ready() ? getAssign(pp) : [];
+  const onL = [], offL = [];
+  S.employees.forEach((e, i) => (isOn(e) ? onL : offL).push(empCard(e, i, cur)));
+  $('empCount').textContent = onL.length;
+  $('empOffCount').textContent = offL.length;
+  $('empList').innerHTML = onL.length ? onL.join('') : '<div class="card empty">مفيش موظفين معاك في الشيفت</div>';
+  const log = (S.log || []).slice().reverse().slice(0, 60);
+  $('empLog').innerHTML = log.length ? `<div class="card"><div>${log.map(l => {
+    const d = new Date(l.t);
+    const when = d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) + ' · ' + d.toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' });
+    return `<div class="erow" style="align-items:flex-start"><span>${LOG_ICON[l.type] || '•'} ${esc(l.text)}</span><span class="muted" style="white-space:nowrap;font-size:11px">${when}</span></div>`;
+  }).join('')}</div><button class="btn danger full" style="margin-top:12px" onclick="askTwice(this,clearLog)">مسح السجل</button></div>` : '<div class="card empty">مفيش حركات لسه</div>';
+  $('empOffList').innerHTML = offL.length ? offL.join('') : '<div class="card empty">مفيش موظفين برا الشيفت</div>';
 }
 
 function renderZones() {
@@ -478,6 +512,7 @@ function renderZones() {
 function editRows(p) {
   const cur = getAssign(p);
   return S.employees.map((e, i) => {
+    if (!isOn(e)) return '';
     const curName = cur[i] >= 0 ? S.zones[cur[i]] : '';
     const opts = `<option value="" ${curName === '' ? 'selected' : ''}>مش متوزع</option>` +
       S.zones.map(z => {
@@ -524,13 +559,14 @@ function renderSch() {
 // خريطة مسار الموظف: كل فترة خطوة، والفترة اللي خلصت بتتشطب بـ X
 function renderMap() {
   const box = $('mapBox');
-  if (!S.employees.length || !S.zones.length) {
+  const onL = S.employees.filter(isOn);
+  if (!onL.length || !S.zones.length) {
     $('mapSel').innerHTML = '';
     box.innerHTML = '<div class="card empty">ضيف موظفين ومناطق الأول</div>';
     return;
   }
-  if (!S.employees.some(e => e.id === mapEmp)) mapEmp = S.employees[0].id;
-  $('mapSel').innerHTML = S.employees.map(e => `<option value="${e.id}" ${e.id === mapEmp ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
+  if (!onL.some(e => e.id === mapEmp)) mapEmp = onL[0].id;
+  $('mapSel').innerHTML = onL.map(e => `<option value="${e.id}" ${e.id === mapEmp ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
 
   const i = S.employees.findIndex(e => e.id === mapEmp);
   const emp = S.employees[i];
@@ -586,20 +622,52 @@ function applyPeriod() {}
 function renderAll() { applyPeriod(); renderHeader(); renderHome(); renderEmp(); renderZones(); renderSch(); renderSet(); renderQuick(); renderMap(); }
 
 /* ---------- الإجراءات ---------- */
-function addEmp() {
+function addEmp(on) {
   const v = $('empName').value.trim();
-  if (!v) return;
-  S.employees.push({ id: uid(), name: v, zones: S.zones.slice() });
-  save(); $('empName').value = ''; renderAll(); toast('تمت إضافة ' + v);
+  if (!v) { toast('اكتب اسم الموظف الأول'); return; }
+  S.employees.push({ id: uid(), name: v, zones: S.zones.slice(), on: !!on });
+  logEvt('add', 'اتضاف ' + v + (on ? ' (معاك في الشيفت)' : ' (مش معاك)'));
+  save(); $('empName').value = ''; renderAll(); toast('تمت إضافة ' + v + (on ? ' (معاك في الشيفت)' : ' (مش معاك)'));
+}
+function logEvt(type, text) {
+  S.log = S.log || [];
+  S.log.push({ t: Date.now(), type, text });
+  if (S.log.length > 300) S.log.splice(0, S.log.length - 300);
+}
+const LOG_ICON = { add: '➕', out: '⏏️', back: '↩️', swap: '⇄', del: '🗑' };
+function clearLog() { S.log = []; save(); renderEmp(); toast('اتمسح السجل'); }
+let swapKey = null; // الموظف اللي بيتعمل له تبديل دلوقتي
+function setOnShift(i, on) {
+  const e = S.employees[i];
+  e.on = on; swapKey = null; editKey = null;
+  logEvt(on ? 'back' : 'out', on ? e.name + ' رجع للشيفت' : e.name + ' اتنقل برا الشيفت');
+  save(); renderAll(); toast(on ? e.name + ' رجع معاك في الشيفت' : e.name + ' اتنقل برا الشيفت');
+}
+function startSwap(i) { swapKey = S.employees[i].id; editKey = null; renderEmp(); }
+function cancelSwap() { swapKey = null; renderEmp(); }
+// تبديل: الموظف التاني بياخد مكان الأولاني من الفترة الحالية وللقدام، والأولاني يطلع برا الشيفت
+function doSwap(i) {
+  const x = S.employees[i];
+  const y = S.employees.find(e => e.id === ($('swapSel') || {}).value);
+  if (!y) { toast('اختار الموظف الأول'); return; }
+  const p0 = Math.max(curPeriod(), 0);
+  Object.keys(S.manual || {}).map(Number).filter(p => p >= p0).forEach(p => {
+    const row = S.manual[p];
+    if (x.id in row) { row[y.id] = row[x.id]; delete row[x.id]; }
+  });
+  x.on = false; y.on = true; swapKey = null;
+  logEvt('swap', y.name + ' خد مكان ' + x.name + ' من الفترة ' + (p0 + 1));
+  save(); renderAll(); toast(y.name + ' خد مكان ' + x.name + ' ✓');
 }
 function delEmp(i) {
   const id = S.employees[i].id;
+  logEvt('del', 'اتحذف ' + S.employees[i].name);
   S.employees.splice(i, 1);
   Object.keys(S.manual || {}).forEach(p => {
     delete S.manual[p][id];
     if (!Object.keys(S.manual[p]).length) delete S.manual[p];
   });
-  editKey = null;
+  editKey = null; swapKey = null;
   save(); renderAll();
 }
 function toggleZ(i, j) {
@@ -713,7 +781,7 @@ function setStart(v) {
   S.start = v; save(); renderAll();
 }
 function resetAll() {
-  S = { start: todayStr(), employees: [], zones: [], manual: {} }; save(); renderAll();
+  S = { start: todayStr(), employees: [], zones: [], manual: {}, log: [] }; swapKey = null; save(); renderAll();
 }
 
 function show(t) {
@@ -779,24 +847,32 @@ function buildRows(nums) {
 const PDF_W = 794, PDF_H = 1123, PDF_SCALE = 2;
 const PDF_TOP = 104, PDF_BOTTOM = 1085, PDF_GAP = 14;
 const NAME_LH = 18;
-const CARD_HEAD = 34, CARD_SUB = 36, CARD_PAD = 14;
+const CARD_HEAD = 40, CARD_SUB = 36, CARD_PAD = 14;
 function fontStr(sz, bold) { return (bold ? '800 ' : '') + sz + 'px Cairo, Tahoma, Arial, sans-serif'; }
 
 function pdfLayout(rows) {
   const anyUn = rows.some(r => r.un.length);
-  const lh = NAME_LH, rowPad = 12;
-  const avail = PDF_BOTTOM - PDF_TOP - CARD_HEAD - 12;
+  const avail = PDF_BOTTOM - PDF_TOP - CARD_HEAD - 4;
+  // أحجام من الكبير للصغير: بيختار أكبر حجم يتحمّل كل الأسماء في الصفحة
+  const styles = [
+    { fs: 17, lh: 30, pad: 26, cols: [2, 3, 4] },
+    { fs: 15, lh: 26, pad: 20, cols: [3, 4, 5] },
+    { fs: 13, lh: 22, pad: 14, cols: [4, 5, 6] },
+    { fs: 12, lh: 18, pad: 10, cols: [6] }
+  ];
   const infos = rows.map(r => {
     const lists = r.out.map((l, j) => ({ title: S.zones[j], color: zc(j), names: l, un: false }));
     if (anyUn) lists.push({ title: 'مش متوزعين', color: '#e5484d', names: r.un, un: true });
-    const heightFor = c => lists.reduce((h, l) => h + Math.max(1, Math.ceil(l.names.length / c)) * lh + rowPad, 0);
-    let cols = 6;
-    for (const c of [3, 4, 5, 6]) { if (heightFor(c) <= avail) { cols = c; break; } }
+    const heightFor = (st, c) => lists.reduce((h, l) => h + Math.max(1, Math.ceil(l.names.length / c)) * st.lh + st.pad, 0);
+    let st = styles[3], cols = 6;
+    outer: for (const t of styles) for (const c of t.cols) { if (heightFor(t, c) <= avail) { st = t; cols = c; break outer; } }
+    // لو فيه مساحة زيادة، وسّع المسافات بين الأماكن
+    const extra = Math.max(0, Math.min(34, Math.floor((avail - heightFor(st, cols)) / lists.length)));
     lists.forEach(l => {
-      l.cols = cols;
-      l.rowH = Math.max(1, Math.ceil(l.names.length / cols)) * lh + rowPad;
+      l.cols = cols; l.fs = st.fs; l.lh = st.lh;
+      l.rowH = Math.max(1, Math.ceil(l.names.length / cols)) * st.lh + st.pad + extra;
     });
-    const h = CARD_HEAD + 12 + lists.reduce((t, l) => t + l.rowH, 0);
+    const h = CARD_HEAD + lists.reduce((t, l) => t + l.rowH, 0);
     return { r, lists, h };
   });
   return { infos, anyUn };
@@ -835,63 +911,88 @@ function pdfCard(ctx, card, y, state) {
   ctx.shadowBlur = 16;
   ctx.shadowOffsetY = 4;
   ctx.fillStyle = '#ffffff';
-  pdfRR(ctx, x, y, w, h, 16);
+  pdfRR(ctx, x, y, w, h, 12);
   ctx.fill();
   ctx.restore();
 
+  ctx.save();
+  pdfRR(ctx, x, y, w, h, 12);
+  ctx.clip();
+  ctx.textBaseline = 'middle';
+
+  // شريط التاريخ
   ctx.fillStyle = '#161616';
-  pdfRR(ctx, x, y, w, CARD_HEAD, 16);
-  ctx.fill();
-  ctx.fillRect(x, y + 16, w, CARD_HEAD - 16);
+  ctx.fillRect(x, y, w, CARD_HEAD);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#FFCC00';
-  ctx.font = fontStr(13, true);
-  ctx.fillText('من ' + fmt(card.r.a) + '  إلى ' + fmt(card.r.b), x + w - 16, y + 22);
+  ctx.font = fontStr(16, true);
+  ctx.fillText('من ' + fmt(card.r.a) + '  إلى ' + fmt(card.r.b), x + w - 18, y + CARD_HEAD / 2 + 1);
 
-  const labelW = 150;
-  const labelRight = x + w - 12;
+  const LINE = '#4a4a4a';
+  const labelW = 200;
+  const labelRight = x + w;
   const labelLeft = labelRight - labelW;
   const nameRight = labelLeft - 14;
-  const namesW = nameRight - (x + 12);
-  let cy = y + CARD_HEAD + 12;
+  const namesW = nameRight - (x + 14);
+  let cy = y + CARD_HEAD;
   card.lists.forEach((list, li) => {
     const rowH = list.rowH;
-    if (li % 2) { ctx.fillStyle = '#fafafa'; ctx.fillRect(x + 1, cy, w - 2, rowH); }
-    if (li > 0) {
-      ctx.strokeStyle = '#f0f0f0';
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(x + 12, cy + 0.5); ctx.lineTo(x + w - 12, cy + 0.5); ctx.stroke();
-    }
+    // خلفية الصف + خلية الاسم
+    ctx.fillStyle = li % 2 ? '#f6f6f6' : '#ffffff';
+    ctx.fillRect(x, cy, w, rowH);
+    ctx.fillStyle = list.un ? '#fde8e8' : '#fff4bf';
+    ctx.fillRect(labelLeft, cy, labelW, rowH);
+    // خط فاصل بين الصفوف
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.2;
+    if (li > 0) { ctx.beginPath(); ctx.moveTo(x, cy); ctx.lineTo(x + w, cy); ctx.stroke(); }
+
+    // اسم المنطقة في نص الخلية
+    const mid = cy + rowH / 2;
     ctx.fillStyle = list.color;
-    ctx.beginPath(); ctx.arc(labelRight - 6, cy + 22, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(labelRight - 18, mid, 6, 0, Math.PI * 2); ctx.fill();
     ctx.textAlign = 'right';
     ctx.fillStyle = list.un ? '#b91c1c' : '#0a0a0a';
-    ctx.font = fontStr(14, true);
-    ctx.fillText(pdfTrim(ctx, list.title, labelW - 26), labelRight - 18, cy + 27);
-    ctx.strokeStyle = '#eeeeee';
-    ctx.beginPath(); ctx.moveTo(labelLeft + 0.5, cy + 8); ctx.lineTo(labelLeft + 0.5, cy + rowH - 8); ctx.stroke();
+    ctx.font = fontStr(19, true);
+    ctx.fillText(pdfTrim(ctx, list.title, labelW - 52), labelRight - 34, mid + 1);
 
-    ctx.font = fontStr(12);
+    // الأسماء متوسّطة رأسياً
     if (!list.names.length) {
       ctx.textAlign = 'right';
       ctx.fillStyle = '#b0b0b0';
-      ctx.fillText('—', nameRight, cy + 22);
+      ctx.font = fontStr(20);
+      ctx.fillText('—', nameRight - 6, mid);
     } else {
       const colW = namesW / list.cols;
+      const nRows = Math.ceil(list.names.length / list.cols);
+      const top = cy + (rowH - nRows * list.lh) / 2;
+      ctx.font = fontStr(list.fs, true);
       list.names.forEach((name, i) => {
         const row = Math.floor(i / list.cols), col = i % list.cols;
         const subRight = nameRight - col * colW;
-        const ty = cy + 6 + row * NAME_LH + 13;
+        const ty = top + row * list.lh + list.lh / 2 + 1;
         ctx.fillStyle = list.color;
-        ctx.beginPath(); ctx.arc(subRight - 6, ty - 4, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(subRight - 6, ty, 3.5, 0, Math.PI * 2); ctx.fill();
         ctx.textAlign = 'right';
-        ctx.fillStyle = list.un ? '#7f1d1d' : '#222222';
-        ctx.font = fontStr(12);
-        ctx.fillText(pdfTrim(ctx, name, colW - 22), subRight - 14, ty);
+        ctx.fillStyle = list.un ? '#7f1d1d' : '#111111';
+        ctx.fillText(pdfTrim(ctx, name, colW - 26), subRight - 18, ty);
       });
     }
     cy += rowH;
   });
+  // الخط الرأسي اللي بيفصل خلية المنطقة
+  ctx.strokeStyle = LINE;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(labelLeft, y + CARD_HEAD); ctx.lineTo(labelLeft, y + h); ctx.stroke();
+  ctx.restore();
+
+  // إطار الشيت
+  ctx.save();
+  ctx.strokeStyle = '#161616';
+  ctx.lineWidth = 2;
+  pdfRR(ctx, x, y, w, h, 12);
+  ctx.stroke();
+  ctx.restore();
 }
 function drawPdfPage(canvas, cards, idx, total, all, layout) {
   const ctx = canvas.getContext('2d');
@@ -1033,7 +1134,7 @@ function askTwice(btn, action) {
   btn._t = setTimeout(() => { btn.dataset.armed = ''; btn.textContent = btn.dataset.orig; }, 3000);
 }
 function exportBackup() {
-  const data = { app: 'wadi-degla', version: 1, start: S.start, zones: S.zones, employees: S.employees, manual: S.manual || {} };
+  const data = { app: 'wadi-degla', version: 1, start: S.start, zones: S.zones, employees: S.employees, manual: S.manual || {}, log: S.log || [] };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -1055,7 +1156,8 @@ function importBackup(e) {
         start: d.start || todayStr(),
         zones: d.zones,
         manual: d.manual || {},
-        employees: d.employees.map(x => ({ id: x.id || uid(), name: x.name, zones: x.zones || [] }))
+        log: Array.isArray(d.log) ? d.log : [],
+        employees: d.employees.map(x => ({ id: x.id || uid(), name: x.name, zones: x.zones || [], on: x.on !== false }))
       };
       save(); renderAll(); toast('تم استعادة البيانات ✓');
     } catch (err) {
@@ -1191,6 +1293,15 @@ async function makeIconPng(size) {
 }
 async function updateIcons() {
   try {
+    let custom = null;
+    try { custom = localStorage.getItem(LOGO_KEY); } catch (e) {}
+    if (!custom) {
+      // مفيش شعار مخصص: استخدم ملفات الأيقونات الثابتة
+      const a0 = document.querySelector('link[rel="apple-touch-icon"]'); if (a0) a0.href = 'apple-touch-icon.png';
+      const f0 = document.querySelector('link[rel="icon"]'); if (f0) f0.href = 'favicon-48.png';
+      const m0 = document.querySelector('link[rel="manifest"]'); if (m0) m0.href = 'manifest.json';
+      return;
+    }
     const i192 = await makeIconPng(192), i512 = await makeIconPng(512);
     let apple = document.querySelector('link[rel="apple-touch-icon"]');
     if (!apple) { apple = document.createElement('link'); apple.rel = 'apple-touch-icon'; document.head.appendChild(apple); }
@@ -1212,7 +1323,7 @@ async function updateIcons() {
   } catch (e) { console.error(e); }
 }
 
-$('empName').addEventListener('keydown', e => { if (e.key === 'Enter') addEmp(); });
+$('empName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); toast('اختار: معايا في الشيفت ولا مش معايا'); } });
 $('zoneName').addEventListener('keydown', e => { if (e.key === 'Enter') addZone(); });
 
 load();
