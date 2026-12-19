@@ -1,7 +1,7 @@
 {
   "name": "نادي وادي دجلة",
   "short_name": "وادي دجلة",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
