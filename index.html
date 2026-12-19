@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نادي وادي دجلة · توزيع الموظفين</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--bg:#ededed;--card:#ffffff;--line:#ececec;--txt:#111;--txt2:#333;--muted:#8a8a8a;--y:#FFCC00;--red:#e5484d;--chip:#f2f2f2;--field:#f3f3f3;--dangerbg:#fdeeee;--btn:#0a0a0a;--btntxt:#FFCC00}
+[data-theme=dark]{color-scheme:dark;--ink:#000;--bg:#0c0c0c;--card:#1a1a1a;--line:#2a2a2a;--txt:#f5f5f5;--txt2:#d4d4d4;--muted:#9a9a9a;--red:#ff6b6b;--chip:#2a2a2a;--field:#242424;--dangerbg:#3a1518;--btn:#FFCC00;--btntxt:#0a0a0a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:'Cairo',Tahoma,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding-bottom:130px}
+.wrap{max-width:30rem;margin:0 auto;padding:0 16px 20px}
+.hide{display:none!important}
+section{animation:rise .28s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+header{background:var(--ink);margin:0 -16px 18px;padding:26px 20px 30px;border-radius:0 0 30px 30px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--y);color:var(--ink);font-weight:800;font-size:18px;flex:none;overflow:hidden;border:3px solid rgba(255,255,255,.12)}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+h1{font-size:19px;margin:0;font-weight:800;color:#fff}
+.sub{font-size:12px;color:#9a9a9a;margin:3px 0 0}
+.today{font-size:12px;color:#e6e6e6;background:rgba(255,255,255,.1);border-radius:999px;padding:7px 12px;white-space:nowrap}
+
+.card{background:var(--card);border-radius:24px;padding:18px;margin-bottom:12px;box-shadow:0 10px 26px -18px rgba(0,0,0,.25)}
+.hero{background:var(--y);color:var(--ink);padding:20px;box-shadow:0 18px 34px -20px rgba(255,204,0,.8)}
+.kicker{font-size:13px;color:rgba(0,0,0,.6);font-weight:600}
+.big{font-size:20px;font-weight:800;color:var(--ink);margin:8px 0 2px;line-height:1.6}
+.bar{height:8px;background:rgba(0,0,0,.12);border-radius:99px;overflow:hidden;margin:14px 0 10px}
+.bar span{display:block;height:100%;width:0;background:var(--ink);border-radius:99px;transition:width .5s}
+.muted{color:var(--muted);font-size:13px;margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chip{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12px;background:var(--chip);color:var(--txt2);white-space:nowrap;font-weight:600}
+.chip.gold{background:var(--btn);color:var(--btntxt);font-weight:700}
+.badge{display:inline-block;font-size:11px;font-weight:800;background:var(--btn);color:var(--btntxt);border-radius:999px;padding:3px 10px;margin-inline-start:8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0 4px}
+.stat{background:var(--card);border-radius:22px;padding:18px 10px;text-align:center;box-shadow:0 10px 26px -18px rgba(0,0,0,.25)}
+.stat b{display:block;font-size:26px;color:var(--txt);font-weight:800}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.sec{font-size:15px;font-weight:800;color:var(--txt);margin:22px 4px 12px}
+h3{margin:0;font-size:15px;font-weight:800;color:var(--txt)}
+
+.avs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pname{display:inline-flex;align-items:center;background:var(--chip);color:var(--txt);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.zcard{position:relative;padding-inline-start:26px}
+.zcard::before{content:'';position:absolute;top:18px;bottom:18px;inset-inline-start:12px;width:5px;border-radius:5px;background:var(--c)}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+
+.ecard{padding:16px 18px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.ename{font-weight:800;font-size:16px;color:var(--txt)}
+.gt{background:var(--y);color:var(--ink);font-weight:800;padding:2px 9px;border-radius:999px;font-size:12px;margin-inline-start:4px}
+
+.btn{font-family:inherit;font-size:14px;font-weight:800;border:0;border-radius:18px;padding:13px 18px;cursor:pointer;transition:transform .12s,opacity .2s;background:var(--btn);color:var(--btntxt);white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.55}
+.btn.danger{background:var(--dangerbg);color:var(--red);padding:9px 14px;font-size:12px;border-radius:999px;font-weight:700}
+.btn.ghost{background:var(--chip);color:var(--txt);padding:10px 14px;font-size:13px;border-radius:999px;font-weight:700}
+.btn.full{width:100%}
+input,select{font-family:inherit;font-size:16px;background:var(--field);border:0;border-radius:16px;padding:13px 16px;color:var(--txt);width:100%;outline:none}
+input:focus,select:focus{box-shadow:0 0 0 3px rgba(255,204,0,.6)}
+select{padding:8px 10px;font-size:14px;border-radius:12px;max-width:55%;font-weight:600}
+.addrow{display:flex;gap:10px;align-items:center}
+.addrow input{flex:1}
+.empty{text-align:center;color:var(--muted);padding:28px 0;font-size:14px;background:var(--card);border-radius:24px}
+
+.pcard .zrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pcard .zrow:last-of-type{border-bottom:0}
+.zname{display:inline-flex;align-items:center;gap:8px;font-weight:800;flex:none;color:var(--txt)}
+.zval{text-align:left;line-height:1.8;color:var(--txt2);font-weight:600}
+.zval.none{color:#bbb}
+.pnum{font-weight:800;font-size:17px;color:var(--txt)}
+.edit{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.erow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.erow:last-child{border-bottom:0}
+summary{cursor:pointer;color:var(--txt);font-size:13px;font-weight:700;margin-top:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'▾ ';color:#c9a400}
+details:not([open]) summary::before{content:'▸ '}
+
+.mstats{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:13px;color:var(--muted);font-weight:600}
+.mstats b{color:var(--txt)}
+.route{padding:18px 0 6px}
+.step{position:relative;width:76%;background:var(--card);border:2px solid var(--c);border-radius:24px;padding:24px 14px 16px;text-align:center;box-shadow:0 12px 24px -18px rgba(0,0,0,.3)}
+.step.r{margin-inline-start:auto}
+.step.l{margin-inline-end:auto}
+.step.none{border:2px dashed #cfcfcf;background:transparent;color:var(--muted);box-shadow:none}
+.step.done{opacity:.9}
+.step.next{opacity:.6;border-style:dashed}
+.step.cur{box-shadow:0 0 0 5px rgba(255,204,0,.45),0 16px 30px -14px rgba(0,0,0,.35)}
+.sno{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:var(--c);color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 4px 10px -4px #000}
+.step.none .sno{background:#bdbdbd}
+.sname{font-weight:800;font-size:15px;margin-top:2px;color:var(--txt)}
+.sdate{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.7}
+.sstate{display:inline-block;margin-top:9px;font-size:11px;padding:4px 12px;border-radius:999px;background:var(--chip);color:var(--txt2);font-weight:700}
+.step.cur .sstate{background:var(--btn);color:var(--btntxt)}
+.xmark{position:absolute;left:50%;top:50%;width:70%;height:70%;transform:translate(-50%,-50%);pointer-events:none}
+.xmark path{stroke:var(--red);stroke-width:7;stroke-linecap:round;fill:none;opacity:.9}
+.arrow{text-align:center;color:#9a9a9a;font-size:22px;line-height:1;margin:10px 0}
+
+nav#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 28px);max-width:28rem;height:76px;display:flex;justify-content:space-around;align-items:center;background:var(--ink);border-radius:32px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);z-index:50;padding:0 8px}
+.tab{flex:1;background:none;border:0;color:#8a8a8a;font-family:inherit;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 0}
+.tab i{font-style:normal;font-size:18px;line-height:1;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.15s}
+.tab.on{color:var(--y);font-weight:800}
+.tab.on i{background:var(--y);color:var(--ink)}
+
+.zlist{display:flex;align-items:center;gap:10px}
+.zlist>div{flex:1;min-width:0}
+html{color-scheme:light}
+.stepper{display:inline-flex;align-items:center;gap:14px;background:var(--field);border-radius:18px;padding:6px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:0;background:var(--btn);color:var(--btntxt);font-size:20px;font-weight:800;cursor:pointer;font-family:inherit}
+.stepper button:active{transform:scale(.92)}
+.stepper span{min-width:36px;text-align:center;font-weight:800;font-size:18px;color:var(--txt)}
+.dateSel{display:grid;grid-template-columns:1fr 2fr 1.2fr;gap:8px}
+.dateSel select{width:100%;min-width:0;max-width:none;font-weight:700;font-size:15px;padding:12px 28px 12px 12px;color:var(--txt);-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.datepill{position:relative;display:inline-flex;align-items:center;background:var(--btn);color:var(--btntxt);border-radius:16px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;overflow:hidden}
+.datepill input{position:absolute;left:0;top:0;opacity:0;width:1px;height:1px;pointer-events:none;padding:0;border:0;margin:0}
+.hero .muted{color:rgba(0,0,0,.75);font-weight:700}
+.logo.has-img{background:none;border:0;box-shadow:none}
+.pickGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{font-family:inherit;text-align:right;border:0;border-radius:16px;padding:12px 14px;background:var(--field);color:var(--txt);font-weight:800;font-size:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:.15s}
+.pick small{font-size:11px;font-weight:600;color:var(--muted);line-height:1.5}
+.pick.on{background:var(--btn);color:var(--btntxt)}
+.pick.on small{color:var(--btntxt);opacity:.85}
+.pdfRange{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pdfRange .stepper{width:100%;justify-content:space-between}
+.pdfRange p{margin:0}
+.quickRow{display:flex;gap:10px;margin-top:12px}
+.quickRow input{width:96px;flex:none;text-align:center;font-weight:800;font-size:18px}
+.quickRow .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(16px);opacity:0;background:var(--ink);color:var(--y);padding:12px 18px;border-radius:18px;font-size:14px;font-weight:700;transition:.25s;pointer-events:none;z-index:60;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+#pdfBox{position:fixed;top:0;left:0;z-index:-1;pointer-events:none}
+#pdfBox .sheet{width:1123px;height:794px;background:#fff;color:#141414;font-family:'Cairo',Tahoma,sans-serif;direction:rtl;padding:26px 34px 34px;position:relative;overflow:hidden}
+.shead{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #FFCC00;padding-bottom:10px;margin-bottom:14px}
+.stitle{font-size:24px;font-weight:800;color:#0d0d0d}
+.ssub{font-size:13px;color:#475569;margin-top:2px}
+.smeta{font-size:12px;color:#475569;text-align:left;line-height:1.7}
+.stbl{width:100%;border-collapse:collapse;font-size:12px}
+.stbl th{background:#0d0d0d;color:#FFCC00;padding:8px;font-weight:700;border:1px solid #0d0d0d;text-align:center}
+.stbl td{border:1px solid #d4d4d4;padding:8px;vertical-align:top;line-height:1.75;text-align:right}
+.stbl tbody tr:nth-child(even) td{background:#f8fafc}
+.stbl td.pn{text-align:center;font-weight:800;color:#FFCC00;font-size:16px}
+.stbl td.dt{font-size:11px;color:#2a2a2a;text-align:center}
+.sfoot{position:absolute;bottom:12px;left:34px;right:34px;font-size:10px;color:#9ca3af;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" id="headLogo">ود</div>
+      <div>
+        <h1>نادي وادي دجلة</h1>
+        <p class="sub">توزيع الموظفين على مناطق النادي</p>
+      </div>
+    </div>
+    <span class="today" id="todayTxt"></span>
+  </header>
+
+  <!-- الرئيسية -->
+  <section id="t-home">
+    <div class="card hero">
+      <div class="row"><span class="kicker">الفترة الحالية</span><span class="chip gold" id="pNum"></span></div>
+      <div class="big" id="pDates"></div>
+      <div class="bar"><span id="pBar"></span></div>
+      <p class="muted" id="pLeft"></p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stEmp">0</b><span>موظف</span></div>
+      <div class="stat"><b id="stZone">0</b><span>منطقة</span></div>
+    </div>
+    <div class="sec">توزيع الفترة الحالية</div>
+    <div id="homeZones"></div>
+    <div id="homeUn"></div>
+  </section>
+
+  <!-- الموظفين -->
+  <section id="t-emp" class="hide">
+    <div class="card">
+      <div class="addrow">
+        <input id="empName" placeholder="اسم الموظف">
+        <button class="btn" onclick="addEmp()">إضافة</button>
+      </div>
+    </div>
+    <div class="sec">الموظفين (<span id="empCount">0</span>)</div>
+    <div id="empList"></div>
+  </section>
+
+  <!-- المناطق -->
+  <section id="t-zone" class="hide">
+    <div class="card">
+      <div class="addrow">
+        <input id="zoneName" placeholder="اسم المنطقة (مثلاً: حمام السباحة)">
+        <button class="btn" onclick="addZone()">إضافة</button>
+      </div>
+    </div>
+    <div class="sec">المناطق (<span id="zoneCount">0</span>)</div>
+    <div id="zoneList"></div>
+  </section>
+
+  <!-- الجدول -->
+  <section id="t-sch" class="hide">
+    <div class="card">
+      <h3>تاريخ بداية التوزيع</h3>
+      <p class="muted" style="margin:6px 0 14px">كل موظف بيقعد 15 يوم في المنطقة، وبعدين ينتقل.</p>
+      <div class="dateSel"><select id="dD" onchange="dateChanged()"></select><select id="dM" onchange="dateChanged()"></select><select id="dY" onchange="dateChanged()"></select></div>
+    </div>
+    <div class="card">
+      <div class="row">
+        <div><h3>عدد الفترات</h3><p class="muted" style="margin-top:4px">اللي هتظهر في الجدول</p></div>
+        <div class="stepper"><button onclick="stepN(-1)">−</button><span id="pCountTxt">6</span><button onclick="stepN(1)">+</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>تحميل فترة PDF</h3>
+      <p class="muted" style="margin:6px 0 14px">اكتب رقم الفترة واضغط الزرار عشان تحمّلها.</p>
+      <div class="quickRow">
+        <input type="number" id="qPeriod" min="1" value="1" oninput="updateQuick()">
+        <button class="btn" id="qBtn" onclick="quickExport()">تحميل الفترة 1</button>
+      </div>
+      <p class="muted" id="qHint" style="margin-top:10px"></p>
+    </div>
+    <div id="schInfo"></div>
+    <div id="schList"></div>
+  </section>
+
+  <!-- الخريطة -->
+  <section id="t-map" class="hide">
+    <div class="card">
+      <h3>اختار الموظف</h3>
+      <select id="mapSel" onchange="mapEmp=this.value;renderMap()" style="width:100%;max-width:100%;margin-top:10px;padding:10px"></select>
+    </div>
+    <div id="mapBox"></div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section id="t-set" class="hide">
+    <div class="card">
+      <h3 style="margin-bottom:12px">المظهر</h3>
+      <div class="addrow">
+        <button class="btn" id="thL" style="flex:1" onclick="setTheme('light')">فاتح</button>
+        <button class="btn ghost" id="thD" style="flex:1" onclick="setTheme('dark')">داكن</button>
+      </div>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3 style="margin-bottom:12px">شعار النادي</h3>
+      <div class="logo" id="logoPrev" style="width:76px;height:76px;margin:0 auto 14px;font-size:26px"></div>
+      <div class="addrow">
+        <button class="btn full" style="flex:1" onclick="$('logoIn').click()">اختار صورة</button>
+        <button class="btn danger" style="flex:1" onclick="askTwice(this,removeLogo)">شيل الشعار</button>
+      </div>
+      <input type="file" id="logoIn" accept="image/*" class="hide" onchange="pickLogo(event)">
+    </div>
+    <div class="card">
+      <h3>نسخة احتياطية</h3>
+      <p class="muted" style="margin:6px 0 12px">احفظ ملف فيه كل البيانات عشان ترجعها بعدين أو تنقلها لجهاز تاني.</p>
+      <div class="addrow">
+        <button class="btn full" style="flex:1" onclick="exportBackup()">تصدير نسخة</button>
+        <button class="btn ghost" style="flex:1" onclick="$('impIn').click()">استيراد نسخة</button>
+      </div>
+      <input type="file" id="impIn" accept="application/json,.json" class="hide" onchange="importBackup(event)">
+    </div>
+    <div class="card" style="border-color:rgba(244,63,94,.3)">
+      <h3 style="color:var(--rose)">مسح البيانات</h3>
+      <p class="muted" style="margin:6px 0 12px">هيمسح كل الموظفين والمناطق والتعديلات. لازم تكون عامل نسخة احتياطية قبلها.</p>
+      <button class="btn danger full" onclick="askTwice(this,resetAll)">مسح كل البيانات</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<nav id="bar">
+  <button class="tab on" data-t="home" onclick="show('home')"><i>🏠</i>الرئيسية</button>
+  <button class="tab" data-t="emp" onclick="show('emp')"><i>👥</i>الموظفين</button>
+  <button class="tab" data-t="zone" onclick="show('zone')"><i>📍</i>المناطق</button>
+  <button class="tab" data-t="sch" onclick="show('sch')"><i>🗓</i>الجدول</button>
+  <button class="tab" data-t="map" onclick="show('map')"><i>🗺️</i>الخريطة</button>
+  <button class="tab" data-t="set" onclick="show('set')"><i>⚙️</i>الإعدادات</button>
+</nav>
+
+<script>
+const PERIOD = 15; // ثابتة
+const KEY = 'wadi_degla_staff_v1';
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const utc = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+const addDays = (s, n) => { const t = new Date(utc(s) + n * 864e5); return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate()); };
+const diff = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+const mod = (x, n) => ((x % n) + n) % n;
+const fmt = s => new Date(utc(s)).toLocaleDateString('ar-EG', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+let cntN = 6;
+const nCount = () => cntN;
+function stepN(d) { cntN = Math.min(52, Math.max(1, cntN + d)); $('pCountTxt').textContent = cntN; renderSch(); renderQuick(); }
+const zc = j => 'hsl(' + ((j * 67) % 360) + ' 75% 60%)';
+const avatar = n => `<span class="pname">${esc(n)}</span>`;
+
+const uid = () => 'e' + Math.random().toString(36).slice(2, 9);
+// manual: { "رقم الفترة": { "id الموظف": "اسم المنطقة" أو "" لمش متوزع } }
+let S = { start: todayStr(), employees: [], zones: [], manual: {} };
+const openEdit = new Set();
+let mapEmp = null;
+let editKey = null; // الاسم اللي بيتعدل دلوقتي // الموظف اللي معروض مساره في الخريطة
+let cache = [];
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && d.start) {
+      const zones = d.zones || [];
+      S = {
+        start: d.start,
+        zones,
+        manual: d.manual || {},
+        employees: (d.employees || []).map(e =>
+          typeof e === 'string' ? { id: uid(), name: e, zones: [...zones] } : { id: e.id || uid(), name: e.name, zones: e.zones || [] })
+      };
+      if ((d.employees || []).some(e => typeof e === 'string' || !e.id)) save();
+    }
+  } catch (e) {}
+}
+function save() {
+  cache = [];
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+function curPeriod() { return Math.floor(diff(S.start, todayStr()) / PERIOD); }
+function periodRange(p) { const a = addDays(S.start, p * PERIOD); return [a, addDays(a, PERIOD - 1)]; }
+const ready = () => S.zones.length > 0 && S.employees.length > 0;
+
+// توزيع فترة واحدة: الثابت يدوياً الأول، والباقي تلقائي من المسموح ليهم
+function computeOne(q, prev) {
+  const N = S.employees.length, Z = S.zones.length;
+  const res = new Array(N).fill(-1);
+  const loads = new Array(Z).fill(0);
+  if (!N || !Z) return res;
+  const fixed = (S.manual || {})[q] || {};
+  const isFixed = new Array(N).fill(false);
+  S.employees.forEach((e, i) => {
+    if (!(e.id in fixed)) return;
+    const name = fixed[e.id];
+    const j = name === '' ? -1 : S.zones.indexOf(name);
+    if (name !== '' && j < 0) return;
+    isFixed[i] = true;
+    res[i] = j;
+    if (j >= 0) loads[j]++;
+  });
+  for (let k = 0; k < N; k++) {
+    const i = (q + k) % N;
+    if (isFixed[i]) continue;
+    const elig = S.employees[i].zones.map(z => S.zones.indexOf(z)).filter(j => j >= 0);
+    if (!elig.length) continue;
+    let best = -1, bs = Infinity;
+    for (const j of elig) {
+      const stay = prev && prev[i] === j ? 1e6 : 0;
+      const score = stay + loads[j] * 1e3 + mod(j - i - q, Z);
+      if (score < bs) { bs = score; best = j; }
+    }
+    res[i] = best;
+    loads[best]++;
+  }
+  return res;
+}
+// كل الفترات فاضية في الأول، والتوزيع بيتحدد بس من اختيارك اليدوي
+function getAssign(p) {
+  p = Math.max(p, 0);
+  const fixed = (S.manual || {})[p] || {};
+  return S.employees.map(e => {
+    if (!(e.id in fixed)) return -1;
+    return fixed[e.id] === '' ? -1 : S.zones.indexOf(fixed[e.id]);
+  });
+}
+function assignments(p) {
+  const r = getAssign(p);
+  const out = S.zones.map(() => []);
+  const un = [];
+  S.employees.forEach((e, i) => { if (r[i] >= 0) out[r[i]].push(e.name); else un.push(e.name); });
+  return { out, un };
+}
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- العرض ---------- */
+function renderHeader() {
+  $('todayTxt').textContent = new Date().toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+function renderHome() {
+  $('stEmp').textContent = S.employees.length;
+  $('stZone').textContent = S.zones.length;
+  if (!ready()) {
+    $('pNum').textContent = '';
+    $('pDates').textContent = 'ضيف مناطق وموظفين عشان يتوزعوا';
+    $('pBar').style.width = '0%';
+    $('pLeft').textContent = '';
+    $('homeZones').innerHTML = '';
+    $('homeUn').innerHTML = '';
+    return;
+  }
+  const p = curPeriod(), pp = Math.max(p, 0);
+  const [a, b] = periodRange(pp);
+  const { out, un } = assignments(pp);
+  const elapsed = p < 0 ? 0 : Math.min(PERIOD, diff(a, todayStr()) + 1);
+  $('pNum').textContent = 'فترة ' + (pp + 1);
+  $('pDates').textContent = fmt(a) + ' إلى ' + fmt(b);
+  $('pBar').style.width = (elapsed / PERIOD * 100) + '%';
+  $('pLeft').textContent = p < 0 ? 'التوزيع هيبدأ يوم ' + fmt(S.start) : 'باقي ' + (PERIOD - elapsed) + ' يوم على انتهاء الفترة';
+  $('homeZones').innerHTML = S.zones.map((z, j) => `
+    <div class="card zcard" style="--c:${zc(j)}">
+      <div class="row"><h3>${esc(z)}</h3><span class="chip">${out[j].length} موظف</span></div>
+      ${out[j].length ? `<div class="avs">${out[j].map(avatar).join('')}</div>` : '<p class="muted" style="margin-top:10px">مفيش حد هنا الفترة دي</p>'}
+    </div>`).join('');
+  $('homeUn').innerHTML = un.length ? `
+    <div class="card" style="border-color:rgba(244,63,94,.35)">
+      <h3 style="color:var(--rose)">مش متوزعين الفترة دي</h3>
+      <div class="avs">${un.map(avatar).join('')}</div>
+      <p class="muted" style="margin-top:10px">لسه ماتوزعوش في الفترة دي. وزعهم من صفحة الجدول.</p>
+    </div>` : '';
+}
+
+function renderEmp() {
+  $('empCount').textContent = S.employees.length;
+  const pp = Math.max(curPeriod(), 0);
+  const cur = ready() ? getAssign(pp) : [];
+  $('empList').innerHTML = S.employees.length ? S.employees.map((e, i) => {
+    const zoneTxt = !ready() ? '—' : cur[i] >= 0 ? S.zones[cur[i]] : 'مش متوزع';
+    const editing = editKey === 'e:' + e.id;
+    const info = editing
+      ? `<div class="addrow"><input id="rn" value="${esc(e.name)}" style="padding:10px 12px"><button class="btn" onclick="saveName('e',${i})">حفظ</button></div>`
+      : `<div class="ename">${esc(e.name)}</div><div class="muted">المنطقة الحالية: <span class="gt">${esc(zoneTxt)}</span></div>`;
+    const btns = editing
+      ? `<button class="btn ghost" onclick="cancelEdit()">إلغاء</button>`
+      : `<button class="btn ghost" onclick="startEdit('e',${i})">تعديل</button>`;
+    return `<div class="card ecard">
+      <div class="row">
+        <div style="flex:1;min-width:0">${info}</div>
+        <div style="display:flex;gap:6px;flex:none">${btns}<button class="btn danger" onclick="askTwice(this,()=>delEmp(${i}))">حذف</button></div>
+      </div>
+    </div>`;
+  }).join('') : '<div class="card empty">مفيش موظفين لسه</div>';
+}
+
+function renderZones() {
+  $('zoneCount').textContent = S.zones.length;
+  $('zoneList').innerHTML = S.zones.length ? S.zones.map((z, i) => {
+    const editing = editKey === 'z:' + i;
+    const info = editing
+      ? `<div class="addrow"><input id="rn" value="${esc(z)}" style="padding:10px 12px"><button class="btn" onclick="saveName('z',${i})">حفظ</button></div>`
+      : `<div class="ename">${esc(z)}</div>`;
+    const btn = editing
+      ? `<button class="btn ghost" onclick="cancelEdit()">إلغاء</button>`
+      : `<button class="btn ghost" onclick="startEdit('z',${i})">تعديل</button>`;
+    return `<div class="card zlist">
+      <span class="dot" style="--c:${zc(i)}"></span>
+      <div>${info}</div>
+      ${btn}
+      <button class="btn danger" onclick="askTwice(this,()=>delZone(${i}))">حذف</button>
+    </div>`;
+  }).join('') : '<div class="card empty">مفيش مناطق لسه</div>';
+}
+
+function editRows(p) {
+  const cur = getAssign(p);
+  return S.employees.map((e, i) => {
+    const curName = cur[i] >= 0 ? S.zones[cur[i]] : '';
+    const opts = `<option value="" ${curName === '' ? 'selected' : ''}>مش متوزع</option>` +
+      S.zones.map(z => {
+        const ok = canPlace(e.id, p, z) || z === curName;
+        const note = !ok ? ' (اتزار قبل كده في الدورة دي)' : '';
+        return `<option value="${esc(z)}" ${z === curName ? 'selected' : ''} ${ok ? '' : 'disabled'}>${esc(z)}${note}</option>`;
+      }).join('');
+    return `<div class="erow"><span>${esc(e.name)}${conflictPeriods(e.id).has(p) ? ' <b style="color:var(--rose)">⚠ يتعارض</b>' : ''}</span><select onchange="setManual(${p},'${e.id}',this.value)">${opts}</select></div>`;
+  }).join('');
+}
+
+function renderSch() {
+  renderDateSel();
+  if (!ready()) {
+    $('schInfo').innerHTML = '';
+    $('schList').innerHTML = '<div class="card empty">ضيف مناطق وموظفين الأول</div>';
+    return;
+  }
+  $('schInfo').innerHTML = '<p class="muted" style="margin:0 4px 10px">كل الفترات فاضية في الأول. كل موظف مايتحطش في مكان اتحط فيه قبل كده في الدورة دي، لحد ما يخلّص كل الأماكن، وبعدها الدورة تبدأ من جديد. لو ظهرت علامة ⚠ جنب اسم موظف، يبقى في تعارض مع فترة تانية، عدّلها.</p>';
+  const p0 = Math.max(curPeriod(), 0);
+  let html = '';
+  for (let k = 0; k < nCount(); k++) {
+    const p = p0 + k;
+    const [a, b] = periodRange(p);
+    const { out, un } = assignments(p);
+    const isManual = S.manual && S.manual[p];
+    html += `<div class="card pcard ${k === 0 ? 'cur' : ''}" ${k === 0 ? 'style="border-color:rgba(255,204,0,.4)"' : ''}>
+      <div class="row">
+        <div><span class="pnum">الفترة ${p + 1}</span>${k === 0 ? '<span class="badge">الحالية</span>' : ''}${isManual ? '<span class="chip" style="margin-inline-start:6px">يدوي</span>' : ''}</div>
+        <span class="muted">${k === 0 ? '' : 'بعد ' + k + ' فترة'}</span>
+      </div>
+      <p class="muted" style="margin:6px 0 8px">${fmt(a)} إلى ${fmt(b)}</p>
+      ${S.zones.map((z, j) => `<div class="zrow"><span class="zname"><span class="dot" style="--c:${zc(j)}"></span>${esc(z)}</span><span class="zval ${out[j].length ? '' : 'none'}">${out[j].length ? out[j].map(esc).join('، ') : '—'}</span></div>`).join('')}
+      ${un.length ? `<div class="zrow"><span class="zname" style="color:var(--rose)">مش متوزعين</span><span class="zval">${un.map(esc).join('، ')}</span></div>` : ''}
+      <details ${openEdit.has(p) ? 'open' : ''} ontoggle="openP(${p},this.open)">
+        <summary>تعديل التوزيع</summary>
+        <div class="edit">${editRows(p)}</div>
+      </details>
+    </div>`;
+  }
+  $('schList').innerHTML = html;
+}
+
+// خريطة مسار الموظف: كل فترة خطوة، والفترة اللي خلصت بتتشطب بـ X
+function renderMap() {
+  const box = $('mapBox');
+  if (!S.employees.length || !S.zones.length) {
+    $('mapSel').innerHTML = '';
+    box.innerHTML = '<div class="card empty">ضيف موظفين ومناطق الأول</div>';
+    return;
+  }
+  if (!S.employees.some(e => e.id === mapEmp)) mapEmp = S.employees[0].id;
+  $('mapSel').innerHTML = S.employees.map(e => `<option value="${e.id}" ${e.id === mapEmp ? 'selected' : ''}>${esc(e.name)}</option>`).join('');
+
+  const i = S.employees.findIndex(e => e.id === mapEmp);
+  const emp = S.employees[i];
+  const cp = curPeriod();
+  const now = Math.max(cp, 0);
+
+  let last = now;
+  Object.keys(S.manual || {}).forEach(p => { if (emp.id in S.manual[p]) last = Math.max(last, +p); });
+  const from = Math.max(0, last - 23);
+
+  let done = 0;
+  for (let p = 0; p < cp; p++) if (getAssign(p)[i] >= 0) done++;
+  const curR = getAssign(now)[i];
+  const curZone = curR >= 0 ? S.zones[curR] : 'مش متوزع';
+
+  let steps = '';
+  for (let p = from; p <= last; p++) {
+    const r = getAssign(p)[i];
+    const [a, b] = periodRange(p);
+    const state = p < cp ? 'done' : p === cp ? 'cur' : 'next';
+    const stateTxt = state === 'done' ? 'خلص' : state === 'cur' ? 'الحالية' : 'قادمة';
+    const side = (p - from) % 2 ? 'l' : 'r';
+    const arrow = p > from ? '<div class="arrow">↓</div>' : '';
+    const dates = `من ${fmt(a)}<br>إلى ${fmt(b)}`;
+    if (r >= 0) {
+      steps += arrow + `<div class="step ${side} ${state}" style="--c:${zc(r)}">
+        <span class="sno">${p + 1}</span>
+        <div class="sname">${esc(S.zones[r])}</div>
+        <div class="sdate">${dates}</div>
+        <span class="sstate">${stateTxt}</span>
+        ${state === 'done' ? '<svg class="xmark" viewBox="0 0 100 100"><path d="M22 22L78 78M78 22L22 78"/></svg>' : ''}
+      </div>`;
+    } else {
+      steps += arrow + `<div class="step ${side} none">
+        <span class="sno">${p + 1}</span>
+        <div class="sname">مش متوزع</div>
+        <div class="sdate">${dates}</div>
+      </div>`;
+    }
+  }
+
+  box.innerHTML = `
+    <div class="card ecard">
+      <div class="who">
+        <div><div class="ename">${esc(emp.name)}</div><div class="muted">رحلة التنقل بين المناطق</div></div>
+      </div>
+      <div class="mstats"><span>خلص <b>${done}</b> فترة</span><span>الحالية: <b>${esc(curZone)}</b></span></div>
+    </div>
+    <div class="route">${steps || '<div class="card empty">مفيش فترات لسه</div>'}</div>`;
+}
+
+function applyPeriod() {}
+function renderAll() { applyPeriod(); renderHeader(); renderHome(); renderEmp(); renderZones(); renderSch(); renderSet(); renderQuick(); renderMap(); }
+
+/* ---------- الإجراءات ---------- */
+function addEmp() {
+  const v = $('empName').value.trim();
+  if (!v) return;
+  S.employees.push({ id: uid(), name: v, zones: S.zones.slice() });
+  save(); $('empName').value = ''; renderAll(); toast('تمت إضافة ' + v);
+}
+function delEmp(i) {
+  const id = S.employees[i].id;
+  S.employees.splice(i, 1);
+  Object.keys(S.manual || {}).forEach(p => {
+    delete S.manual[p][id];
+    if (!Object.keys(S.manual[p]).length) delete S.manual[p];
+  });
+  editKey = null;
+  save(); renderAll();
+}
+function toggleZ(i, j) {
+  const name = S.zones[j];
+  const list = S.employees[i].zones;
+  S.employees[i].zones = list.includes(name) ? list.filter(z => z !== name) : [...list, name];
+  save(); renderAll();
+}
+function addZone() {
+  const v = $('zoneName').value.trim();
+  if (!v) return;
+  S.zones.push(v);
+  S.employees.forEach(e => { if (!e.zones.includes(v)) e.zones.push(v); });
+  save(); $('zoneName').value = ''; renderAll(); toast('تمت إضافة ' + v);
+}
+function delZone(i) {
+  const name = S.zones[i];
+  S.zones.splice(i, 1);
+  S.employees.forEach(e => { e.zones = e.zones.filter(z => z !== name); });
+  Object.keys(S.manual || {}).forEach(p => {
+    const row = S.manual[p];
+    Object.keys(row).forEach(id => { if (row[id] === name) delete row[id]; });
+    if (!Object.keys(row).length) delete S.manual[p];
+  });
+  editKey = null;
+  save(); renderAll();
+}
+// قاعدة الدورة: الموظف مايرجعش لمكان اتزار قبل ما يكمل كل الأماكن، وبعدها الدورة تبدأ من جديد
+function seqOf(empId) {
+  const out = [];
+  Object.keys(S.manual || {}).map(Number).sort((a, b) => a - b).forEach(p => {
+    const name = (S.manual[p] || {})[empId];
+    if (name && S.zones.includes(name)) out.push({ p, name });
+  });
+  return out;
+}
+function breaksRule(seq) {
+  let seen = new Set();
+  for (const { name } of seq) {
+    if (seen.has(name)) return true;
+    seen.add(name);
+    if (seen.size === S.zones.length) seen = new Set();
+  }
+  return false;
+}
+// الأماكن اللي اتزارت قبل الفترة دي في الدورة الحالية
+function cycleSetBefore(empId, p) {
+  let seen = new Set();
+  for (const { p: q, name } of seqOf(empId)) {
+    if (q >= p) break;
+    seen.add(name);
+    if (seen.size === S.zones.length) seen = new Set();
+  }
+  return seen;
+}
+// الفترات اللي فيها تعارض (الموظف اتحط في مكان اتزاره قبل كده في نفس الدورة)
+function conflictPeriods(empId) {
+  const bad = new Set();
+  let seen = new Set();
+  for (const { p, name } of seqOf(empId)) {
+    if (seen.has(name)) bad.add(p);
+    seen.add(name);
+    if (seen.size === S.zones.length) seen = new Set();
+  }
+  return bad;
+}
+function canPlace(empId, p, zoneName) {
+  if (!zoneName || !S.zones.includes(zoneName)) return true;
+  return !cycleSetBefore(empId, p).has(zoneName);
+}
+function openP(p, open) { open ? openEdit.add(p) : openEdit.delete(p); }
+function setManual(p, id, val) {
+  S.manual = S.manual || {};
+  if (!canPlace(id, p, val)) {
+    toast('مينفعش: الموظف ده اتحط في المكان ده قبل كده في الدورة دي');
+    renderAll();
+    return;
+  }
+  (S.manual[p] = S.manual[p] || {})[id] = val;
+  save(); renderAll(); toast('اتحفظ التعديل ✓');
+}
+function clearManual(p) {
+  if (S.manual) delete S.manual[p];
+  openEdit.delete(p);
+  save(); renderAll(); toast('رجع التوزيع التلقائي');
+}
+// تاريخ البداية: 3 قوايم (يوم - شهر - سنة) بدل التقويم عشان تشتغل على كل الأجهزة
+function renderDateSel() {
+  const [y, m, d] = S.start.split('-').map(Number);
+  const yr = new Date().getFullYear();
+  const years = [];
+  for (let k = yr - 2; k <= yr + 3; k++) years.push(k);
+  if (!years.includes(y)) years.push(y);
+  years.sort((a, b) => a - b);
+  $('dD').innerHTML = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${i + 1 === d ? 'selected' : ''}>${i + 1}</option>`).join('');
+  $('dM').innerHTML = Array.from({ length: 12 }, (_, i) => {
+    const name = new Date(Date.UTC(2000, i, 1)).toLocaleDateString('ar-EG', { timeZone: 'UTC', month: 'long' });
+    return `<option value="${i + 1}" ${i + 1 === m ? 'selected' : ''}>${name}</option>`;
+  }).join('');
+  $('dY').innerHTML = years.map(v => `<option value="${v}" ${v === y ? 'selected' : ''}>${v}</option>`).join('');
+}
+function dateChanged() {
+  const y = +$('dY').value, m = +$('dM').value;
+  let d = +$('dD').value;
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  if (d > last) d = last;
+  setStart(y + '-' + pad(m) + '-' + pad(d));
+}
+function setStart(v) {
+  if (!v) return;
+  S.start = v; save(); renderAll();
+}
+function resetAll() {
+  S = { start: todayStr(), employees: [], zones: [], manual: {} }; save(); renderAll();
+}
+
+function show(t) {
+  document.querySelectorAll('[id^="t-"]').forEach(s => s.classList.toggle('hide', s.id !== 't-' + t));
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- PDF ---------- */
+
+
+
+
+
+
+
+// الفترات المتاحة = الفترات اللي معروضة في الجدول (حسب عدد الفترات)
+function availRange() {
+  const p0 = Math.max(curPeriod(), 0);
+  return [p0 + 1, p0 + cntN];
+}
+function renderQuick() {
+  const [first, last] = availRange();
+  const inp = $('qPeriod');
+  inp.min = first;
+  inp.max = last;
+  if (document.activeElement !== inp) inp.value = last;
+  $('qHint').textContent = 'الفترات المتاحة: من ' + first + ' إلى ' + last;
+  updateQuick();
+}
+function updateQuick() {
+  const n = parseInt($('qPeriod').value);
+  const ok = n >= 1;
+  $('qBtn').textContent = ok ? 'تحميل الفترة ' + n : 'اكتب رقم الفترة';
+  $('qBtn').disabled = !ok;
+}
+async function quickExport() {
+  const n = parseInt($('qPeriod').value);
+  if (!(n >= 1)) return;
+  const [first, last] = availRange();
+  if (n < first || n > last) { toast('الفترة دي مش معروضة في الجدول'); return; }
+  await exportPDF([n]);
+}
+
+
+
+
+function buildRows(nums) {
+  return [...nums].sort((a, b) => a - b).map(n => {
+    const p = n - 1;
+    const [a, b] = periodRange(p);
+    return { p, a, b, ...assignments(p) };
+  });
+}
+
+// تقسيم الفترات على صفحات A4 بحيث الصف ميتقطعش
+
+
+
+
+
+/* ---------- PDF بدون نت (رسم على canvas + ملف PDF مكتوب يدوياً) ---------- */
+const PDF_W = 794, PDF_H = 1123, PDF_SCALE = 2;
+const PDF_TOP = 104, PDF_BOTTOM = 1085, PDF_GAP = 14;
+const NAME_LH = 18;
+const CARD_HEAD = 34, CARD_SUB = 36, CARD_PAD = 14;
+function fontStr(sz, bold) { return (bold ? '800 ' : '') + sz + 'px Cairo, Tahoma, Arial, sans-serif'; }
+
+function pdfLayout(rows) {
+  const anyUn = rows.some(r => r.un.length);
+  const lh = NAME_LH, rowPad = 12;
+  const avail = PDF_BOTTOM - PDF_TOP - CARD_HEAD - 12;
+  const infos = rows.map(r => {
+    const lists = r.out.map((l, j) => ({ title: S.zones[j], color: zc(j), names: l, un: false }));
+    if (anyUn) lists.push({ title: 'مش متوزعين', color: '#e5484d', names: r.un, un: true });
+    const heightFor = c => lists.reduce((h, l) => h + Math.max(1, Math.ceil(l.names.length / c)) * lh + rowPad, 0);
+    let cols = 6;
+    for (const c of [3, 4, 5, 6]) { if (heightFor(c) <= avail) { cols = c; break; } }
+    lists.forEach(l => {
+      l.cols = cols;
+      l.rowH = Math.max(1, Math.ceil(l.names.length / cols)) * lh + rowPad;
+    });
+    const h = CARD_HEAD + 12 + lists.reduce((t, l) => t + l.rowH, 0);
+    return { r, lists, h };
+  });
+  return { infos, anyUn };
+}
+function paginatePdf(infos) {
+  const avail = PDF_BOTTOM - PDF_TOP;
+  const pages = [];
+  let cur = [], h = 0;
+  infos.forEach(info => {
+    if (cur.length && h + info.h > avail) { pages.push(cur); cur = []; h = 0; }
+    cur.push(info);
+    h += info.h + PDF_GAP;
+  });
+  if (cur.length) pages.push(cur);
+  return pages;
+}
+function pdfRR(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function pdfTrim(ctx, text, maxW) {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+function pdfCard(ctx, card, y, state) {
+  const x = 34, w = PDF_W - 68, h = card.h;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,.12)';
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 4;
+  ctx.fillStyle = '#ffffff';
+  pdfRR(ctx, x, y, w, h, 16);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.fillStyle = '#161616';
+  pdfRR(ctx, x, y, w, CARD_HEAD, 16);
+  ctx.fill();
+  ctx.fillRect(x, y + 16, w, CARD_HEAD - 16);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#FFCC00';
+  ctx.font = fontStr(13, true);
+  ctx.fillText('من ' + fmt(card.r.a) + '  إلى ' + fmt(card.r.b), x + w - 16, y + 22);
+
+  const labelW = 150;
+  const labelRight = x + w - 12;
+  const labelLeft = labelRight - labelW;
+  const nameRight = labelLeft - 14;
+  const namesW = nameRight - (x + 12);
+  let cy = y + CARD_HEAD + 12;
+  card.lists.forEach((list, li) => {
+    const rowH = list.rowH;
+    if (li % 2) { ctx.fillStyle = '#fafafa'; ctx.fillRect(x + 1, cy, w - 2, rowH); }
+    if (li > 0) {
+      ctx.strokeStyle = '#f0f0f0';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x + 12, cy + 0.5); ctx.lineTo(x + w - 12, cy + 0.5); ctx.stroke();
+    }
+    ctx.fillStyle = list.color;
+    ctx.beginPath(); ctx.arc(labelRight - 6, cy + 22, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.textAlign = 'right';
+    ctx.fillStyle = list.un ? '#b91c1c' : '#0a0a0a';
+    ctx.font = fontStr(14, true);
+    ctx.fillText(pdfTrim(ctx, list.title, labelW - 26), labelRight - 18, cy + 27);
+    ctx.strokeStyle = '#eeeeee';
+    ctx.beginPath(); ctx.moveTo(labelLeft + 0.5, cy + 8); ctx.lineTo(labelLeft + 0.5, cy + rowH - 8); ctx.stroke();
+
+    ctx.font = fontStr(12);
+    if (!list.names.length) {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#b0b0b0';
+      ctx.fillText('—', nameRight, cy + 22);
+    } else {
+      const colW = namesW / list.cols;
+      list.names.forEach((name, i) => {
+        const row = Math.floor(i / list.cols), col = i % list.cols;
+        const subRight = nameRight - col * colW;
+        const ty = cy + 6 + row * NAME_LH + 13;
+        ctx.fillStyle = list.color;
+        ctx.beginPath(); ctx.arc(subRight - 6, ty - 4, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = 'right';
+        ctx.fillStyle = list.un ? '#7f1d1d' : '#222222';
+        ctx.font = fontStr(12);
+        ctx.fillText(pdfTrim(ctx, name, colW - 22), subRight - 14, ty);
+      });
+    }
+    cy += rowH;
+  });
+}
+function drawPdfPage(canvas, cards, idx, total, all, layout) {
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(PDF_SCALE, 0, 0, PDF_SCALE, 0, 0);
+  const g = ctx.createLinearGradient(0, 0, PDF_W, PDF_H);
+  g.addColorStop(0, '#fffbea');
+  g.addColorStop(1, '#eeeeee');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, PDF_W, PDF_H);
+  ctx.fillStyle = 'rgba(255,204,0,.16)';
+  ctx.beginPath(); ctx.arc(PDF_W - 30, PDF_H - 20, 230, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(10,10,10,.035)';
+  ctx.beginPath(); ctx.arc(20, 160, 170, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = '#0a0a0a';
+  ctx.fillRect(0, 0, PDF_W, 74);
+  ctx.fillStyle = '#FFCC00';
+  ctx.fillRect(0, 74, PDF_W, 4);
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'right';
+  ctx.font = fontStr(24, true);
+  ctx.fillStyle = '#FFCC00';
+  ctx.fillText('نادي وادي دجلة', PDF_W - 34, 36);
+  ctx.font = fontStr(12);
+  ctx.fillStyle = '#d6d6d6';
+  ctx.fillText('توزيع الموظفين على مناطق النادي', PDF_W - 34, 56);
+  ctx.textAlign = 'left';
+  ctx.font = fontStr(12);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText('من ' + fmt(all[0].a) + ' إلى ' + fmt(all[all.length - 1].b), 34, 36);
+  ctx.fillStyle = '#9a9a9a';
+
+  const cp = curPeriod();
+  let y = PDF_TOP;
+  cards.forEach(card => {
+    const p = card.r.p;
+    const state = p < cp ? 'done' : p === cp ? 'cur' : 'next';
+    pdfCard(ctx, card, y, state);
+    y += card.h + PDF_GAP;
+  });
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#8a8a8a';
+  ctx.font = fontStr(10);
+  ctx.fillText('تم التحضير في ' + new Date().toLocaleDateString('ar-EG'), 34, PDF_H - 18);
+  ctx.textAlign = 'right';
+  ctx.fillText('نادي وادي دجلة', PDF_W - 34, PDF_H - 18);
+}
+function dataUrlToBytes(u) {
+  const bin = atob(u.split(',')[1]);
+  const a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return a;
+}
+function buildPdf(imgs) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  const offsets = [];
+  let off = 0;
+  const push = d => { const b = typeof d === 'string' ? enc.encode(d) : d; chunks.push(b); off += b.length; };
+  push(new Uint8Array([37, 80, 68, 70, 45, 49, 46, 52, 10, 37, 226, 227, 207, 211, 10]));
+  const n = imgs.length, total = 2 + 3 * n;
+  const kids = imgs.map((_, i) => (3 + 3 * i) + ' 0 R').join(' ');
+  offsets[1] = off; push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offsets[2] = off; push('2 0 obj\n<< /Type /Pages /Kids [' + kids + '] /Count ' + n + ' >>\nendobj\n');
+  imgs.forEach((im, i) => {
+    const pn = 3 + 3 * i, cn = 4 + 3 * i, inum = 5 + 3 * i;
+    const content = 'q 595 0 0 842 0 0 cm /Im' + i + ' Do Q';
+    offsets[pn] = off;
+    push(pn + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im' + i + ' ' + inum + ' 0 R >> >> /Contents ' + cn + ' 0 R >>\nendobj\n');
+    offsets[cn] = off;
+    push(cn + ' 0 obj\n<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream\nendobj\n');
+    offsets[inum] = off;
+    push(inum + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + im.w + ' /Height ' + im.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + im.bytes.length + ' >>\nstream\n');
+    push(im.bytes);
+    push('\nendstream\nendobj\n');
+  });
+  const xrefOff = off;
+  let x = 'xref\n0 ' + (total + 1) + '\n0000000000 65535 f \n';
+  for (let k = 1; k <= total; k++) x += String(offsets[k]).padStart(10, '0') + ' 00000 n \n';
+  x += 'trailer\n<< /Size ' + (total + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefOff + '\n%%EOF\n';
+  push(x);
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+async function exportPDF(nums) {
+  if (!ready()) { toast('ضيف مناطق وموظفين الأول'); return; }
+  const btn = $('qBtn');
+  btn.disabled = true;
+  btn.textContent = 'جاري تجهيز الـ PDF...';
+  try {
+    const rows = buildRows(nums);
+    const canvas = document.createElement('canvas');
+    canvas.width = PDF_W * PDF_SCALE;
+    canvas.height = PDF_H * PDF_SCALE;
+    for (let i = 0; i < rows.length; i++) {
+      const one = [rows[i]];
+      const layout = pdfLayout(one);
+      const pages = paginatePdf(layout.infos);
+      const imgs = [];
+      for (let k = 0; k < pages.length; k++) {
+        drawPdfPage(canvas, pages[k], k, pages.length, one, layout);
+        imgs.push({ bytes: dataUrlToBytes(canvas.toDataURL('image/jpeg', 0.92)), w: canvas.width, h: canvas.height });
+      }
+      downloadBlob(buildPdf(imgs), 'من ' + fmt(rows[i].a) + ' إلى ' + fmt(rows[i].b) + '.pdf');
+      if (rows.length > 1) await new Promise(r => setTimeout(r, 900));
+    }
+    toast('تم تحميل الـ PDF ✓');
+  } catch (err) {
+    console.error(err);
+    toast('حصلت مشكلة أثناء تجهيز الـ PDF');
+  } finally {
+    btn.disabled = false;
+    updateQuick();
+  }
+}
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+
+// تأكيد بضغطتين بدل confirm() لأن المتصفحات والتطبيقات المثبتة بتمنعه أحياناً
+function askTwice(btn, action) {
+  if (btn.dataset.armed === '1') {
+    clearTimeout(btn._t);
+    btn.dataset.armed = '';
+    btn.textContent = btn.dataset.orig;
+    action();
+    return;
+  }
+  btn.dataset.orig = btn.textContent;
+  btn.dataset.armed = '1';
+  btn.textContent = 'اضغط تاني للتأكيد';
+  btn._t = setTimeout(() => { btn.dataset.armed = ''; btn.textContent = btn.dataset.orig; }, 3000);
+}
+function exportBackup() {
+  const data = { app: 'wadi-degla', version: 1, start: S.start, zones: S.zones, employees: S.employees, manual: S.manual || {} };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wadi-degla-backup-' + todayStr() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  toast('اتحفظت النسخة الاحتياطية ✓');
+}
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const d = JSON.parse(reader.result);
+      if (!Array.isArray(d.employees) || !Array.isArray(d.zones)) throw new Error('bad');
+      S = {
+        start: d.start || todayStr(),
+        zones: d.zones,
+        manual: d.manual || {},
+        employees: d.employees.map(x => ({ id: x.id || uid(), name: x.name, zones: x.zones || [] }))
+      };
+      save(); renderAll(); toast('تم استعادة البيانات ✓');
+    } catch (err) {
+      toast('الملف ده مش نسخة صحيحة');
+    } finally {
+      e.target.value = '';
+    }
+  };
+  reader.readAsText(file);
+}
+
+// المظهر: فاتح أو داكن
+const THEME_KEY = 'wadi_degla_theme';
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  const l = $('thL'), d = $('thD');
+  if (l) l.className = t === 'light' ? 'btn' : 'btn ghost';
+  if (d) d.className = t === 'dark' ? 'btn' : 'btn ghost';
+}
+function loadTheme() {
+  let t = 'light';
+  try { t = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+  setTheme(t);
+}
+// شعار النادي: بيتحفظ منفصل ومتقص مربع 256 بكسل عشان يفضل خفيف
+const LOGO_KEY = 'wadi_degla_logo';
+function applyLogo() {
+  let url = null;
+  try { url = localStorage.getItem(LOGO_KEY); } catch (e) {}
+  const html = url ? `<img src="${url}" alt="">` : 'ود';
+  ['headLogo', 'logoPrev'].forEach(id => $(id).classList.toggle('has-img', !!url));
+  $('headLogo').innerHTML = html;
+  $('logoPrev').innerHTML = html;
+  updateIcons();
+}
+function pickLogo(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const src = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const size = 256;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    const m = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, size, size);
+    try {
+      localStorage.setItem(LOGO_KEY, c.toDataURL('image/png'));
+      toast('تم تغيير الشعار ✓');
+    } catch (err) {
+      toast('الصورة كبيرة، جرب صورة تانية');
+    }
+    URL.revokeObjectURL(src);
+    applyLogo();
+  };
+  img.onerror = () => toast('الملف ده مش صورة صحيحة');
+  img.src = src;
+  e.target.value = '';
+}
+function removeLogo() {
+  try { localStorage.removeItem(LOGO_KEY); } catch (e) {}
+  applyLogo();
+  toast('اتشال الشعار');
+}
+
+
+/* ---------- تعديل الأسماء ---------- */
+function startEdit(kind, i) {
+  editKey = kind === 'e' ? 'e:' + S.employees[i].id : 'z:' + i;
+  renderEmp(); renderZones();
+  const el = $('rn');
+  if (el) { el.focus(); el.select(); }
+}
+function cancelEdit() { editKey = null; renderEmp(); renderZones(); }
+function saveName(kind, i) {
+  const v = (($('rn') && $('rn').value) || '').trim();
+  if (!v) { toast('اكتب الاسم الأول'); return; }
+  if (kind === 'e') {
+    S.employees[i].name = v;
+  } else {
+    const old = S.zones[i];
+    if (v !== old && S.zones.includes(v)) { toast('المنطقة دي موجودة قبل كده'); return; }
+    S.zones[i] = v;
+    Object.keys(S.manual || {}).forEach(p => {
+      const row = S.manual[p];
+      Object.keys(row).forEach(id => { if (row[id] === old) row[id] = v; });
+    });
+    S.employees.forEach(e => { e.zones = e.zones.map(z => z === old ? v : z); });
+  }
+  editKey = null;
+  save(); renderAll(); toast('اتعدل الاسم ✓');
+}
+
+/* ---------- مدة الفترة ---------- */
+function renderSet() {}
+
+
+/* ---------- أيقونة التطبيق ---------- */
+function loadImg(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+async function makeIconPng(size) {
+  const c = document.createElement('canvas');
+  c.width = size; c.height = size;
+  const ctx = c.getContext('2d');
+  let url = null;
+  try { url = localStorage.getItem(LOGO_KEY); } catch (e) {}
+  ctx.fillStyle = '#0a0a0a';
+  ctx.fillRect(0, 0, size, size);
+  if (url) {
+    const img = await loadImg(url);
+    const pad = size * 0.1;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size / 2 - pad, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(img, pad, pad, size - 2 * pad, size - 2 * pad);
+    ctx.restore();
+  } else {
+    ctx.fillStyle = '#FFCC00';
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#0a0a0a';
+    ctx.font = fontStr(size * 0.3, true);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('ود', size / 2, size / 2 + size * 0.02);
+  }
+  return c.toDataURL('image/png');
+}
+async function updateIcons() {
+  try {
+    const i192 = await makeIconPng(192), i512 = await makeIconPng(512);
+    let apple = document.querySelector('link[rel="apple-touch-icon"]');
+    if (!apple) { apple = document.createElement('link'); apple.rel = 'apple-touch-icon'; document.head.appendChild(apple); }
+    apple.href = i192;
+    let fav = document.querySelector('link[rel="icon"]');
+    if (!fav) { fav = document.createElement('link'); fav.rel = 'icon'; document.head.appendChild(fav); }
+    fav.href = i192;
+    const manifest = {
+      name: 'نادي وادي دجلة', short_name: 'وادي دجلة',
+      start_url: location.href.split('#')[0], display: 'standalone',
+      background_color: '#0a0a0a', theme_color: '#0a0a0a', lang: 'ar', dir: 'rtl',
+      icons: [
+        { src: i192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: i512, sizes: '512x512', type: 'image/png', purpose: 'any' }
+      ]
+    };
+    const mf = document.querySelector('link[rel="manifest"]');
+    if (mf) mf.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+  } catch (e) { console.error(e); }
+}
+
+$('empName').addEventListener('keydown', e => { if (e.key === 'Enter') addEmp(); });
+$('zoneName').addEventListener('keydown', e => { if (e.key === 'Enter') addZone(); });
+
+load();
+loadTheme();
+applyLogo();
+renderAll();
+show('home');
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

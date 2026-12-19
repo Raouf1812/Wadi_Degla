@@ -1,0 +1,12 @@
+{
+  "name": "نادي وادي دجلة",
+  "short_name": "وادي دجلة",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "lang": "ar",
+  "dir": "rtl"
+}
